@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[आपका ब्रांड नाम XYZ] - इलेक्ट्रॉनिक्स और होम अप्लायंसेज</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+// मोबाइल मेनू को टॉगल करने के लिए (Toggle Mobile Menu)
+const menuIcon = document.getElementById('menuIcon');
+const navLinks = document.getElementById('navLinks');
+
+menuIcon.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// जब किसी लिंक पर क्लिक करें तो मेनू बंद हो जाए
+navLinks.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+});
+
+</script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+/* बेसिक रीसेट (Basic Reset) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth; /* स्मूथ स्क्रॉलिंग */
+}
+
+/* मुख्य रंग (Color Palette) */
+:root {
+    --primary-blue: #0056b3;
+    --primary-yellow: #ffcc00;
+    --bg-black: #1a1a1a;
+    --text-white: #ffffff;
+    --text-gray: #f4f4f4;
+    --accent-red: #cc0000;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* कंटेनर (Container) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* सेक्शन टाइटल्स (Section Titles) */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* बटन (Buttons) */
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-yellow);
+    color: var(--bg-black);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e6b800;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: transparent;
+    border: 2px solid var(--primary-yellow);
+    color: var(--primary-yellow);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-yellow);
+    color: var(--bg-black);
+}
+
+/* नेविगेशन बार (Navbar) */
+.navbar {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-yellow);
+}
+
+.logo-subtext {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-gray);
+    margin-left: 5px;
+}
+
+.nav-links a {
+    color: var(--text-gray);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-yellow);
+}
+
+.nav-links .btn-contact {
+    background-color: var(--accent-red);
+    color: var(--text-white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.nav-links .btn-contact:hover {
+    background-color: #b30000;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-yellow);
+}
+
+/* होम सेक्शन (Hero Section) */
+.hero {
+    background: linear-gradient(135deg, var(--bg-black) 0%, var(--primary-blue) 100%);
+    color: var(--text-white);
+    padding: 150px 0 100px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 .highlight {
+    color: var(--primary-yellow);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+/* उत्पाद सेक्शन (Products) */
+.products {
+    padding: 100px 0;
+    background-color: #f9f9f9;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--text-white);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    color: var(--bg-black);
+    margin-bottom: 15px;
+}
+
+.product-card p {
+    color: #555;
+    font-size: 1rem;
+}
+
+/* सेवाएं सेक्शन (Services) */
+.services {
+    padding: 100px 0;
+    background-color: var(--text-white);
+}
+
+.service-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-right: 25px;
+    margin-top: 5px;
+}
+
+.service-item h3 {
+    font-size: 1.4rem;
+    color: var(--bg-black);
+    margin-bottom: 10px;
+}
+
+.service-item p {
+    color: #555;
+}
+
+/* अबाउट सेक्शन (About) */
+.about {
+    padding: 100px 0;
+    background-color: #f9f9f9;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.vision-card {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    padding: 40px;
+    border-radius: 10px;
+    display: inline-block;
+    box-shadow: var(--shadow);
+}
+
+.vision-icon {
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    margin-bottom: 20px;
+}
+
+.vision-card h3 {
+    font-size: 1.5rem;
+    color: var(--primary-yellow);
+    margin-bottom: 15px;
+}
+
+.vision-card p {
+    color: var(--text-gray);
+}
+
+/* कांटेक्ट सेक्शन (Contact Us) */
+.contact {
+    padding: 100px 0;
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-content p {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+}
+
+.btn-large {
+    font-size: 1.2rem;
+    padding: 15px 40px;
+    background-color: var(--accent-red);
+    color: var(--text-white);
+}
+
+.btn-large:hover {
+    background-color: #b30000;
+}
+
+.social-links {
+    margin-top: 40px;
+}
+
+.social-links a {
+    color: var(--text-white);
+    font-size: 2rem;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-yellow);
+}
+
+/* फुटर (Footer) */
+footer {
+    background-color: var(--bg-black);
+    color: var(--text-gray);
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-note {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* रेस्पॉन्सिव डिज़ाइन (Responsive Media Queries) */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 3rem; }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    .navbar .container { position: relative; }
+    .nav-links {
+        display: none; /* मोबाइल पर मेनू छुपाएं */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-black);
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav-links.active { display: flex; } /* जब एक्टिव हो तो दिखाएँ */
+    .nav-links a { margin: 10px 0; display: block; }
+    .menu-icon { display: block; } /* मोबाइल पर मेनू आइकॉन दिखाएँ */
+    
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+    .product-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 2rem; }
+}
+
+</style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">[XYZ]</span>
+                <span class="logo-subtext">Electronics</span>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#products">Products</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="btn-contact">Contact Us</a>
+            </nav>
+            <div class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>तकनीक, गुणवत्ता और <span class="highlight">भरोसा</span></h1>
+            <p>हम भारत में आधुनिक इलेक्ट्रॉनिक्स, मोबाइल एसेसरीज और होम अप्लायंसेज को हर घर तक पहुँचाने के लिए प्रतिबद्ध हैं।</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn-primary">हमारे उत्पाद</a>
+                <a href="#about" class="btn-secondary">हमारा विज़न</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">प्रमुख उत्पाद श्रेणियाँ</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <i class="fas fa-mobile-alt card-icon"></i>
+                    <h3>मोबाइल एसेसरीज</h3>
+                    <p>उच्च गुणवत्ता वाले चार्जर, केबल और सहायक उपकरण।</p>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-laptop card-icon"></i>
+                    <h3>कंप्यूटर एसेसरीज</h3>
+                    <p>कीबोर्ड, माउस और डेटा स्टोरेज समाधान।</p>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-tv card-icon"></i>
+                    <h3>होम अप्लायंसेज</h3>
+                    <p>ऊर्जा-कुशल और स्मार्ट घरेलू उपकरण।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">हमारी सेवाएं</h2>
+            <div class="service-list">
+                <div class="service-item">
+                    <i class="fas fa-shield-alt service-icon"></i>
+                    <div>
+                        <h3>गुणवत्ता आश्वासन</h3>
+                        <p>हम हर उत्पाद की कड़ी जाँच करते हैं ताकि आपको मिले सिर्फ़ बेहतरीन।</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-truck service-icon"></i>
+                    <div>
+                        <h3>तेज़ डिलीवरी</h3>
+                        <p>भारत भर में सुरक्षित और समय पर डिलीवरी का वादा।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">हमारा अनूठा विज़न</h2>
+            <div class="about-content">
+                <p>हम सिर्फ इलेक्ट्रॉनिक्स नहीं बेचते, हम एक बेहतर भविष्य का निर्माण कर रहे हैं। **आर्थिक सिद्धांतों (Economics)** पर आधारित एक मजबूत बिजनेस मॉडल के साथ, हमारा लक्ष्य तकनीक को हर घर तक पहुँचाना है।</p>
+                <div class="vision-card">
+                    <i class="fas fa-tree vision-icon"></i>
+                    <h3>हमारा संकल्प: 10% लाभ = वृक्षारोपण</h3>
+                    <p>हम अपने वार्षिक लाभ का 10% हिस्सा पर्यावरण संरक्षण और वृक्षारोपण के लिए समर्पित करते हैं। हमारे साथ जुड़कर आप भी इस नेक पहल का हिस्सा बनते हैं।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">हमसे संपर्क करें</h2>
+            <div class="contact-content">
+                <p>भविष्य के सहयोग या किसी भी जानकारी के लिए, आप हमें संपर्क कर सकते हैं।</p>
+                <a href="[आपका Google Form लिंक]" class="btn-primary btn-large" target="_blank">Inquiry / Contact Form</a>
+                
+                <div class="social-links">
+                    <a href="[आपका Instagram लिंक]" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="[आपका Twitter/X लिंक]" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 [आपका ब्रांड नाम XYZ]. सर्वाधिकार सुरक्षित।</p>
+            <p class="footer-note">यह ब्रांड नाम और वेबसाइट क्लास 9 और 11 में ट्रेडमार्क पंजीकरण हेतु 'Prior User' के रूप में आरक्षित है।</p>
+        </div>
+    </footer>
+
+    <script href="script.js"></script>
+</body>
+</html>
